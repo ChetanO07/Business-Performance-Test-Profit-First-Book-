@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit First Calculator & Knowledge Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Profit First Calculator</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="overview">Overview</button>
+                <button class="nav-btn" data-section="assessment">Assessment</button>
+                <button class="nav-btn" data-section="allocation">Allocation</button>
+                <button class="nav-btn" data-section="distribution">Distribution</button>
+                <button class="nav-btn" data-section="knowledge">Knowledge</button>
+                <button class="nav-btn" data-section="progress">Progress</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Overview Section -->
+            <section id="overview" class="section active">
+                <div class="hero">
+                    <h2>Transform Your Business with Profit First</h2>
+                    <p>Implement Mike Michalowicz's revolutionary cash management system that ensures your business is profitable from day one.</p>
+                    
+                    <div class="formula-comparison">
+                        <div class="formula traditional">
+                            <h3>Traditional Formula</h3>
+                            <div class="formula-text">Sales - Expenses = Profit</div>
+                            <p>Profit is what's left over (often nothing)</p>
+                        </div>
+                        <div class="formula profit-first">
+                            <h3>Profit First Formula</h3>
+                            <div class="formula-text">Sales - Profit = Expenses</div>
+                            <p>Profit is taken first, expenses adjust accordingly</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <button class="btn btn--primary btn--lg" data-goto="assessment">Start Assessment</button>
+                        <button class="btn btn--outline btn--lg" data-goto="knowledge">Learn More</button>
+                    </div>
+                </div>
+
+                <div class="taps-reference">
+                    <h3>Target Allocation Percentages (TAPs)</h3>
+                    <div class="table-container">
+                        <table class="taps-table">
+                            <thead>
+                                <tr>
+                                    <th>Revenue Range</th>
+                                    <th>Profit</th>
+                                    <th>Owner's Comp</th>
+                                    <th>Tax</th>
+                                    <th>OpEx</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tapsTableBody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Instant Assessment Calculator -->
+            <section id="assessment" class="section">
+                <h2>Instant Assessment Calculator</h2>
+                <p>Compare your current allocations with Profit First targets to see where adjustments are needed.</p>
+
+                <div class="calculator-grid">
+                    <div class="calculator-form">
+                        <div class="form-group">
+                            <label class="form-label">Industry Type</label>
+                            <select id="industry" class="form-control">
+                                <option value="general">General/Master</option>
+                                <option value="contractors">Contractors/Construction</option>
+                                <option value="realEstate">Real Estate Agents</option>
+                                <option value="restaurants">Restaurants</option>
+                                <option value="ecommerce">E-commerce</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Annual Revenue ($)</label>
+                            <input type="number" id="annualRevenue" class="form-control" placeholder="500000">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Current Profit (actual $)</label>
+                            <input type="number" id="currentProfit" class="form-control" placeholder="25000">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Current Owner's Compensation (actual $)</label>
+                            <input type="number" id="currentOwnersComp" class="form-control" placeholder="150000">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Current Tax (actual $)</label>
+                            <input type="number" id="currentTax" class="form-control" placeholder="75000">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Current Operating Expenses (actual $)</label>
+                            <input type="number" id="currentOpEx" class="form-control" placeholder="250000">
+                        </div>
+
+                        <button class="btn btn--primary btn--full-width" onclick="calculateAssessment()">Calculate Assessment</button>
+                    </div>
+
+                    <div class="results-container">
+                        <div id="assessmentResults" class="assessment-results hidden">
+                            <h3>Assessment Results</h3>
+                            <div class="results-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color positive"></span>
+                                    <span>Green: Reduce allocation</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color negative"></span>
+                                    <span>Red: Increase allocation</span>
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table id="assessmentTable" class="assessment-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Account</th>
+                                            <th>ACTUAL</th>
+                                            <th>TAP</th>
+                                            <th>PF$</th>
+                                            <th>DELTA</th>
+                                            <th>FIX</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="assessmentTableBody">
+                                        <!-- Dynamic content -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Allocation Calculator -->
+            <section id="allocation" class="section">
+                <h2>Allocation Calculator</h2>
+                <p>Calculate exact dollar amounts to transfer to each account based on your revenue deposits.</p>
+
+                <div class="calculator-grid">
+                    <div class="calculator-form">
+                        <div class="form-group">
+                            <label class="form-label">Industry Type</label>
+                            <select id="allocationIndustry" class="form-control">
+                                <option value="general">General/Master</option>
+                                <option value="contractors">Contractors/Construction</option>
+                                <option value="realEstate">Real Estate Agents</option>
+                                <option value="restaurants">Restaurants</option>
+                                <option value="ecommerce">E-commerce</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Total Deposit/Revenue Received ($)</label>
+                            <input type="number" id="totalDeposit" class="form-control" placeholder="10000">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Current Revenue Range</label>
+                            <select id="revenueRange" class="form-control">
+                                <option value="0">$0 - $250K</option>
+                                <option value="1">$250K - $500K</option>
+                                <option value="2">$500K - $1M</option>
+                                <option value="3">$1M - $5M</option>
+                                <option value="4">$5M - $10M</option>
+                                <option value="5">$10M+</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn--primary btn--full-width" onclick="calculateAllocation()">Calculate Allocation</button>
+                    </div>
+
+                    <div class="results-container">
+                        <div id="allocationResults" class="allocation-results hidden">
+                            <h3>Transfer Instructions</h3>
+                            <div id="allocationInstructions" class="transfer-instructions">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quarterly Distribution Calculator -->
+            <section id="distribution" class="section">
+                <h2>Quarterly Profit Distribution</h2>
+                <p>Calculate your quarterly profit distribution and debt reduction allocations.</p>
+
+                <div class="calculator-grid">
+                    <div class="calculator-form">
+                        <div class="form-group">
+                            <label class="form-label">Current Profit Account Balance ($)</label>
+                            <input type="number" id="profitBalance" class="form-control" placeholder="5000">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Distribution Mode</label>
+                            <select id="distributionMode" class="form-control">
+                                <option value="normal">Normal Distribution (50/50)</option>
+                                <option value="debt">Debt Reduction Mode (99/1)</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn--primary btn--full-width" onclick="calculateDistribution()">Calculate Distribution</button>
+                    </div>
+
+                    <div class="results-container">
+                        <div id="distributionResults" class="distribution-results hidden">
+                            <h3>Distribution Breakdown</h3>
+                            <div id="distributionBreakdown" class="distribution-breakdown">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Knowledge Section -->
+            <section id="knowledge" class="section">
+                <h2>Profit First Knowledge Base</h2>
+                
+                <div class="knowledge-grid">
+                    <div class="knowledge-card">
+                        <h3>Core Principles</h3>
+                        <div class="principle">
+                            <h4>Parkinson's Law</h4>
+                            <p>Work expands to fill the time available. Similarly, expenses expand to consume all available revenue. By allocating profit first, we force expenses to fit within the remaining budget.</p>
+                        </div>
+                        <div class="principle">
+                            <h4>Pay Yourself First</h4>
+                            <p>The business owner deserves to be rewarded for their entrepreneurial risk and efforts. Profit is not a luxury - it's a necessity for business sustainability.</p>
+                        </div>
+                    </div>
+
+                    <div class="knowledge-card">
+                        <h3>The 5 Core Accounts</h3>
+                        <div id="accountsList" class="accounts-list">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+
+                    <div class="knowledge-card">
+                        <h3>Implementation Steps</h3>
+                        <div id="implementationSteps" class="implementation-steps">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+
+                    <div class="knowledge-card">
+                        <h3>Industry Variations</h3>
+                        <div id="industryVariations" class="industry-variations">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Tracker -->
+            <section id="progress" class="section">
+                <h2>Progress Tracker</h2>
+                <p>Track your journey from Current Allocation Percentages (CAPs) to Target Allocation Percentages (TAPs).</p>
+
+                <div class="progress-container">
+                    <div class="progress-form">
+                        <div class="form-group">
+                            <label class="form-label">Current Annual Revenue ($)</label>
+                            <input type="number" id="progressRevenue" class="form-control" placeholder="500000">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Current Profit Percentage (%)</label>
+                            <input type="number" id="currentProfitPercent" class="form-control" placeholder="5" min="0" max="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Current Owner's Comp Percentage (%)</label>
+                            <input type="number" id="currentOwnerPercent" class="form-control" placeholder="30" min="0" max="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Current Tax Percentage (%)</label>
+                            <input type="number" id="currentTaxPercent" class="form-control" placeholder="15" min="0" max="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Current OpEx Percentage (%)</label>
+                            <input type="number" id="currentOpExPercent" class="form-control" placeholder="50" min="0" max="100">
+                        </div>
+
+                        <button class="btn btn--primary btn--full-width" onclick="updateProgress()">Update Progress</button>
+                    </div>
+
+                    <div id="progressDisplay" class="progress-display hidden">
+                        <h3>Your Progress to Target</h3>
+                        <div id="progressBars" class="progress-bars">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
